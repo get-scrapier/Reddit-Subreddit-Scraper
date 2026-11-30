@@ -1,0 +1,67 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "scrapier-reddit-subreddit-posts"
+dynamic = ["version"]
+description = "Scrape a subreddit's posts by hot, new, top or controversial."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Scrapier", email = "scrapier.io@gmail.com" }]
+keywords = [
+    "reddit", "reddit-api", "reddit-scraper", "reddit-subreddit-posts",
+    "scraper", "scraping", "web-scraping", "scrapier", "reddit-posts",
+    "subreddit", "social-listening", "social-media", "content-research",
+    "sentiment-analysis",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Internet :: WWW/HTTP",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+dependencies = ["httpx>=0.27,<1"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "respx>=0.21",
+    "build>=1.2",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://scrapier.io"
+Documentation = "https://docs.scrapier.io"
+Source = "https://github.com/get-scrapier/Reddit-Subreddit-Scraper"
+Issues = "https://github.com/get-scrapier/Reddit-Subreddit-Scraper/issues"
+
+[project.scripts]
+scrapier-reddit-subreddit-posts = "scrapier_reddit_subreddit_posts.cli:main"
+
+[tool.hatch.version]
+path = "src/scrapier_reddit_subreddit_posts/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/scrapier_reddit_subreddit_posts"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/", "tests/", "README.md", "LICENSE", "CHANGELOG.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
